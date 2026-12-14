@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escales de Geografia · 1r d'ESO</title>
+    <meta
+      name="description"
+      content="Aplicació interactiva en català per practicar el càlcul i la lectura d'escales numèriques i gràfiques a Geografia de 1r d'ESO, amb 24 exercicis progressius i correcció pas a pas."
+    />
+    <meta property="og:title" content="Pràctica d'Escales · Geografia 1r d'ESO" />
+    <meta
+      property="og:description"
+      content="24 exercicis interactius d'escales numèriques, escales gràfiques i conversions per a alumnat de 1r d'ESO, amb explicacions pas a pas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ca_ES" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23334E68'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23FFFFFF' stroke-width='3.5'/%3E%3Cpolygon points='41,23 36,36 23,41 28,28' fill='%23FFFFFF'/%3E%3Cline x1='32' y1='12' x2='32' y2='17' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='47' x2='32' y2='52' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='12' y1='32' x2='17' y2='32' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='47' y1='32' x2='52' y2='32' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              carto: {
+                bg: "#F8FAFC",
+                slate: "#334E68",
+                slateDark: "#1E3A5F",
+                slateLight: "#EBF1F6",
+                sage: "#52796F",
+                sageDark: "#3D5E56",
+                sageLight: "#EAF2EF",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased selection:bg-carto-sageLight selection:text-carto-slateDark">
+    <!-- Capçalera -->
+    <header class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-carto-slate text-white shadow-sm"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none" />
+              <line x1="12" y1="3" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="21" />
+              <line x1="3" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="21" y2="12" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-carto-sage">
+              Geografia · 1r d'ESO
+            </p>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Pràctica d'Escales
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span
+            id="header-bank-badge"
+            class="inline-flex rounded-full bg-carto-sageLight px-3 py-1 text-xs font-semibold text-carto-sageDark"
+          >
+            24 exercicis
+          </span>
+          <button
+            id="btn-home"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-carto-slate transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-carto-slate/30"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+            </svg>
+            <span>Inici</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+      <!-- =================================================================
+           PANTALLA 1: INICI / CONFIGURACIÓ RÀPIDA
+      ================================================================== -->
+      <section id="screen-start" class="space-y-6">
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-carto-slateLight px-3 py-1 text-xs font-semibold text-carto-slate">
+              Configuració de la pràctica
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Entrena el càlcul d'escales cartogràfiques
+            </h2>
+            <p class="mt-2 text-base leading-relaxed text-slate-600">
+              Tria el nivell que vols practicar. Podràs navegar lliurement pels exercicis i corregir tota la tanda al final amb explicacions pas a pas.
+            </p>
+          </div>
+
+          <!-- Selector de nivell -->
+          <div class="mt-7">
+            <p class="text-sm font-semibold text-slate-700">
+              1. Tria quins exercicis vols fer:
+            </p>
+            <div
+              id="mode-selector"
+              class="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+              role="radiogroup"
+              aria-label="Selecció de nivell de pràctica"
+            >
+              <!-- Només Novell -->
+              <button
+                type="button"
+                data-mode="novell"
+                role="radio"
+                aria-checked="false"
+                class="mode-card group flex flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left transition hover:border-emerald-300 hover:bg-emerald-50/30 focus:outline-none focus:ring-2 focus:ring-carto-slate/30 sm:p-5"
+              >
+                <div class="flex w-full items-start justify-between gap-3">
+                  <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">
+                    Nivell Novell
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500" data-count-for="novell">
+                    8 exercicis
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="text-base font-bold text-slate-900">Només Novell</p>
+                  <p class="mt-1 text-sm leading-snug text-slate-600">
+                    Equivalències d'1 cm en m i km, escales gràfiques bàsiques i distàncies amb enters.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Només Intermedi -->
+              <button
+                type="button"
+                data-mode="intermedi"
+                role="radio"
+                aria-checked="false"
+                class="mode-card group flex flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left transition hover:border-amber-300 hover:bg-amber-50/30 focus:outline-none focus:ring-2 focus:ring-carto-slate/30 sm:p-5"
+              >
+                <div class="flex w-full items-start justify-between gap-3">
+                  <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">
+                    Nivell Intermedi
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500" data-count-for="intermedi">
+                    8 exercicis
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="text-base font-bold text-slate-900">Només Intermedi</p>
+                  <p class="mt-1 text-sm leading-snug text-slate-600">
+                    Càlculs amb decimals, distància al mapa en cm i escales gràfiques amb mig segment.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Només Avançat -->
+              <button
+                type="button"
+                data-mode="avancat"
+                role="radio"
+                aria-checked="false"
+                class="mode-card group flex flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left transition hover:border-purple-300 hover:bg-purple-50/30 focus:outline-none focus:ring-2 focus:ring-carto-slate/30 sm:p-5"
+              >
+                <div class="flex w-full items-start justify-between gap-3">
+                  <span class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                    Nivell Avançat
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500" data-count-for="avancat">
+                    8 exercicis
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="text-base font-bold text-slate-900">Només Avançat</p>
+                  <p class="mt-1 text-sm leading-snug text-slate-600">
+                    Trobar l'escala 1:X, conversió gràfica ↔ numèrica i detall vs. gran superfície.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Tots els nivells -->
+              <button
+                type="button"
+                data-mode="all"
+                role="radio"
+                aria-checked="true"
+                class="mode-card group flex flex-col justify-between rounded-2xl border-2 border-carto-slate bg-carto-slateLight/60 p-4 text-left shadow-sm transition hover:border-carto-slateDark focus:outline-none focus:ring-2 focus:ring-carto-slate/30 sm:p-5"
+              >
+                <div class="flex w-full items-start justify-between gap-3">
+                  <span class="inline-flex items-center rounded-full bg-carto-slate px-2.5 py-1 text-xs font-bold text-white">
+                    Pràctica completa
+                  </span>
+                  <span class="text-xs font-semibold text-carto-slate" data-count-for="all">
+                    24 exercicis
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <p class="text-base font-bold text-slate-900">Tots els nivells (24 exercicis)</p>
+                  <p class="mt-1 text-sm leading-snug text-slate-600">
+                    Recorregut complet pels tres nivells de dificultat per posar-te a prova.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opció d'ordre aleatori -->
+          <div class="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:flex-row sm:items-center sm:px-5">
+            <div>
+              <p class="text-sm font-bold text-slate-800">
+                2. Ordre aleatori de les preguntes
+              </p>
+              <p class="mt-0.5 text-sm text-slate-600">
+                Barreja els exercicis perquè apareguin en un ordre diferent cada vegada.
+              </p>
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-3 self-start sm:self-center">
+              <span id="shuffle-label" class="text-sm font-semibold text-slate-600">
+                Desactivat
+              </span>
+              <input id="toggle-shuffle" type="checkbox" class="peer sr-only" />
+              <div
+                class="relative h-7 w-12 rounded-full bg-slate-300 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-carto-sage peer-checked:after:translate-x-5 peer-focus:ring-2 peer-focus:ring-carto-sage/40"
+              ></div>
+            </label>
+          </div>
+
+          <!-- Botó d'inici -->
+          <div class="mt-7 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
+            <p id="start-summary" class="text-sm font-medium text-slate-500">
+              Seleccionat: Tots els nivells (24 exercicis) · Ordre seqüencial
+            </p>
+            <button
+              id="btn-start"
+              type="button"
+              class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-carto-slate px-7 py-3.5 text-base font-bold text-white shadow-sm transition hover:bg-carto-slateDark focus:outline-none focus:ring-2 focus:ring-carto-slate/40 active:scale-[0.99]"
+            >
+              <span>Començar la pràctica</span>
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PANTALLA 2: EXERCICI ACTIU
+      ================================================================== -->
+      <section id="screen-quiz" class="hidden space-y-5">
+        <!-- Barra de progrés superior -->
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <p id="progress-label" class="font-bold text-slate-900">
+              Exercici 1 de 8
+            </p>
+            <p id="answered-label" class="font-medium text-carto-sageDark">
+              0 respostes desades
+            </p>
+          </div>
+          <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              id="progress-bar"
+              class="h-full rounded-full bg-carto-sage transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+
+          <!-- Navegador ràpid de preguntes -->
+          <div
+            id="question-dots"
+            class="mt-4 flex flex-wrap gap-1.5"
+            aria-label="Navegació directa entre exercicis"
+          ></div>
+        </div>
+
+        <!-- Targeta de l'exercici -->
+        <article class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-8">
+          <!-- Etiquetes de nivell i categoria -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span
+              id="exercise-level-badge"
+              class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-wide"
+            >
+              Nivell Novell
+            </span>
+            <span
+              id="exercise-category-badge"
+              class="inline-flex items-center rounded-full bg-carto-slateLight px-3 py-1 text-xs font-semibold text-carto-slate"
+            >
+              Escala numèrica
+            </span>
+          </div>
+
+          <!-- Enunciat -->
+          <h2
+            id="exercise-question"
+            class="mt-5 text-lg font-semibold leading-relaxed text-slate-900 sm:text-xl"
+          ></h2>
+
+          <!-- Contenidor d'escala gràfica SVG (dinàmic) -->
+          <div
+            id="graphic-scale-wrapper"
+            class="mt-6 hidden rounded-2xl border border-slate-200 bg-slate-50/90 p-4 sm:p-6"
+          >
+            <div id="graphic-scale-svg" class="flex justify-center"></div>
+            <p class="mt-3 text-center text-xs font-medium text-slate-600 sm:text-sm">
+              Escala gràfica: <span class="font-semibold text-slate-800">cada segment equival a 1 cm</span> al mapa.
+            </p>
+          </div>
+
+          <!-- Zona de resposta adaptada a inputType -->
+          <div id="answer-area" class="mt-6"></div>
+        </article>
+
+        <!-- Barra de navegació inferior -->
+        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            id="btn-prev"
+            type="button"
+            class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-carto-slate/30 disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+            </svg>
+            <span>Anterior</span>
+          </button>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              id="btn-next"
+              type="button"
+              class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-carto-slate px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-carto-slateDark focus:outline-none focus:ring-2 focus:ring-carto-slate/40"
+            >
+              <span>Següent</span>
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </button>
+
+            <button
+              id="btn-finish"
+              type="button"
+              class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-carto-sage px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-carto-sageDark focus:outline-none focus:ring-2 focus:ring-carto-sage/40"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+              </svg>
+              <span>Acabar i corregir</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PANTALLA 3: RESULTATS I CORRECCIÓ
+      ================================================================== -->
+      <section id="screen-results" class="hidden space-y-6">
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <span class="inline-flex items-center rounded-full bg-carto-sageLight px-3 py-1 text-xs font-bold text-carto-sageDark">
+                Resultat de la tanda
+              </span>
+              <h2 id="results-title" class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                Bona feina!
+              </h2>
+              <p id="results-subtitle" class="mt-1 text-base text-slate-600"></p>
+            </div>
+
+            <div class="flex items-center gap-4 rounded-2xl bg-slate-50 px-6 py-4 border border-slate-200">
+              <div class="text-center">
+                <p id="results-score" class="text-3xl font-extrabold text-carto-slateDark sm:text-4xl">
+                  0 / 0
+                </p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Encerts
+                </p>
+              </div>
+              <div class="h-10 w-px bg-slate-200"></div>
+              <div class="text-center">
+                <p id="results-percent" class="text-3xl font-extrabold text-carto-sage sm:text-4xl">
+                  0%
+                </p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Nota
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desglossament per nivell (visible només a "Tots els nivells") -->
+          <div
+            id="results-level-breakdown"
+            class="mt-6 hidden rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4"
+          >
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Desglossament d'encerts per nivell
+            </p>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5">
+                <span class="text-sm font-bold text-emerald-800">Novell</span>
+                <span id="breakdown-novell" class="text-base font-extrabold text-emerald-950">0/8</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5">
+                <span class="text-sm font-bold text-amber-800">Intermedi</span>
+                <span id="breakdown-intermedi" class="text-base font-extrabold text-amber-950">0/8</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-purple-200 bg-purple-50/80 px-4 py-2.5">
+                <span class="text-sm font-bold text-purple-800">Avançat</span>
+                <span id="breakdown-avancat" class="text-base font-extrabold text-purple-950">0/8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row">
+            <button
+              id="btn-retry"
+              type="button"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-carto-slate px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-carto-slateDark"
+            >
+              Repetir aquesta tanda
+            </button>
+            <button
+              id="btn-new-config"
+              type="button"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              Canviar configuració
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtres ràpids de revisió -->
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <h3 class="text-base font-bold text-slate-800">
+            Revisió detallada dels exercicis
+          </h3>
+          <div
+            class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm"
+            role="group"
+            aria-label="Filtrar exercicis de la revisió"
+          >
+            <button
+              id="btn-filter-all"
+              type="button"
+              aria-pressed="true"
+              class="min-h-[40px] rounded-lg bg-carto-slate px-4 py-1.5 text-sm font-bold text-white transition focus:outline-none focus:ring-2 focus:ring-carto-slate/30"
+            >
+              Veure totes
+            </button>
+            <button
+              id="btn-filter-wrong"
+              type="button"
+              aria-pressed="false"
+              class="min-h-[40px] rounded-lg px-4 py-1.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-carto-slate/30"
+            >
+              Veure només les fallades
+            </button>
+          </div>
+        </div>
+
+        <div id="results-list" class="space-y-4"></div>
+      </section>
+    </main>
+
+    <!-- Modal de confirmació (exercicis sense respondre o sortir) -->
+    <div
+      id="modal-confirm"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">
+          Vols corregir la tanda?
+        </h3>
+        <p id="modal-message" class="mt-2 text-sm leading-relaxed text-slate-600"></p>
+        <div class="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+          <button
+            id="modal-cancel"
+            type="button"
+            class="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Tornar a revisar
+          </button>
+          <button
+            id="modal-accept"
+            type="button"
+            class="min-h-[44px] rounded-xl bg-carto-sage px-5 py-2.5 text-sm font-bold text-white transition hover:bg-carto-sageDark"
+          >
+            Corregir igualment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
